@@ -1,6 +1,6 @@
 # Ajay Pandey – Portfolio
 
-Modern, production-ready portfolio built with **React**, **Vite**, **TypeScript**, **TailwindCSS**, and **Framer Motion**. Dark mode by default, responsive, and SEO-friendly.
+A one-page portfolio built with React, Vite and TypeScript. It is set like a printed book: one typeface (EB Garamond), a title page, a contents table, chapters, framed plates and margin notes. The styling is plain CSS, and the font is bundled with the site, so the page makes no requests to a font service.
 
 ## Quick start
 
@@ -9,50 +9,26 @@ npm install
 npm run dev
 ```
 
-**Before you push:** Set your Git name and email so commits show your name (not the editor):
+`npm run build` makes the production build in `dist/`. The contact form posts to the small Express server in `server/` (`POST /api/contact`, mail sent through Resend); set `VITE_API_BASE_URL` to its address.
 
-```bash
-git config user.name "Your Name"
-git config user.email "your@email.com"
-```
+## Changing what the site says
 
-Use short commit messages, e.g. `layout done`, `skills added`, `fix nav`.
+Everything on the page comes from `src/content/index.ts`: the profile, projects, jobs, skills, education and certifications. It mirrors the resume.
 
-Build for production: `npm run build`
-
-## Adding your content
-
-- **Experience** – Edit `src/data/experience.ts`. Add/remove entries; the timeline updates automatically.
-- **Skills** – Edit `src/data/skills.ts`. Use categories: `Frontend`, `Backend`, `DevOps`, `Tools`. Uncomment or add items to the `skillsData` array.
-- **Projects** – Edit `src/data/projects.ts`. Add objects with `title`, `description`, `techStack`, `githubUrl`, `liveUrl` (all optional except basics).
-- **Resume** – Put your PDF in `public/resume.pdf`, or change `RESUME_URL` in `src/sections/Resume.tsx` to an external URL.
-- **Footer links** – Update `GITHUB_URL` and `LINKEDIN_URL` in `src/sections/Footer.tsx`.
+- **A new project** – add an entry to `projects`. Give it `photos` (files in `public/photos/`), or a `figure` if it has no screen to show.
+- **Resume PDF** – replace `public/Ajay_Resume.pdf`.
+- **Portrait** – put a photo in `public/photos/` and set `profile.portrait` to its path. It appears as a frontispiece beside the title page.
+- **Diagrams** – `src/figures/` (the RAG pipeline and the agent loop).
 
 ## Folder structure
 
 ```
 src/
-├── components/   # Reusable UI (e.g. SectionHeading)
-├── sections/     # Page sections (Navbar, Hero, About, …)
-├── data/         # experience.ts, skills.ts, projects.ts
-├── hooks/        # e.g. useScrollPosition
-├── layouts/      # MainLayout
-├── assets/
+├── content/    # everything the site says
+├── folio/      # the page and its stylesheet
+├── figures/    # line diagrams used in the project entries
+├── lib/        # the contact form hook
 └── App.tsx
 ```
 
----
-
-*Below: default Vite + React + TypeScript template notes.*
-
-## React + TypeScript + Vite
-
-This project uses [Vite](https://vite.dev/) with the React + TypeScript template. Key scripts:
-
-- `npm run dev` – start dev server
-- `npm run build` – production build
-- `npm run preview` – preview production build
-
-## Expanding the ESLint configuration
-
-See the [Vite + React + ESLint](https://eslint.org/docs/latest/use/configure/) and [TypeScript ESLint](https://typescript-eslint.io/) docs for extending the ESLint setup.
+The colours are custom properties at the top of `src/folio/folio.css` (paper, ink and an oxblood accent).

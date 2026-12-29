@@ -1,29 +1,7 @@
-import {
-  Navbar,
-  Hero,
-  About,
-  Experience,
-  Projects,
-  Skills,
-  Contact,
-  Footer,
-} from "./sections";
+import Folio from "./folio/Folio";
 
 function App() {
-  return (
-    <div className="min-h-screen">
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Experience />
-        <Projects />
-        <Skills />
-        <Contact />
-        <Footer />
-      </main>
-    </div>
-  );
+  return <Folio />;
 }
 
 export default App;
